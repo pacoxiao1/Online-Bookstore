@@ -1,3 +1,4 @@
+package com.project.bookstore.entity;
 public class Publisher{
     int PublisherID;
     String PublisherName;

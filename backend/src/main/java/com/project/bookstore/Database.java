@@ -15,7 +15,6 @@ public class Database {
     private static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL);
     }
-
     public static void init() throws Exception {
         if (new File(DB_FILE).exists()) return; // already set up
 
@@ -33,5 +32,4 @@ public class Database {
             }
         }
     }
-    
 }

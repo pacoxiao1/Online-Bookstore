@@ -1,3 +1,5 @@
+package com.project.bookstore.entity;
+
 public class OrderItems {
     int OrderID;
     int BookID;

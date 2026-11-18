@@ -1,3 +1,4 @@
+package com.project.bookstore.entity;
 public class Reviews {
     int ReviewID;
     int UserID;

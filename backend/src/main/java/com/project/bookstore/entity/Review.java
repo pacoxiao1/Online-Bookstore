@@ -1,12 +1,12 @@
 package com.project.bookstore.entity;
-public class Reviews {
+public class Review {
     int ReviewID;
     int UserID;
     int BookID;
     int Rating;
     String ReviewMessage;
 
-    public Reviews(int ReviewID, int UserID, int BookID, int Rating, String ReviewMessage) {
+    public Review(int ReviewID, int UserID, int BookID, int Rating, String ReviewMessage) {
         this.ReviewID = ReviewID;
         this.UserID = UserID;
         this.BookID = BookID;

@@ -3,12 +3,19 @@ package com.project.bookstore.entity;
 import java.time.LocalDateTime;
 
 public class Order {
+    // Allowed OrderStatus values; schema.sql enforces the same list with a CHECK constraint
+    public static final String PENDING = "Pending";
+    public static final String SHIPPED = "Shipped";
+    public static final String CANCELED = "Canceled";
+
     private int orderID;
     private int userID;
     private LocalDateTime orderDate;
     private double totalCost;
     private String shippingAddress;
     private String orderStatus;
+
+    public Order() {}
 
     public Order(int orderID, int userID, LocalDateTime orderDate, double totalCost, String shippingAddress, String orderStatus) {
         this.orderID = orderID;
@@ -34,4 +41,8 @@ public class Order {
     public void setTotalCost(double totalCost) { this.totalCost = totalCost; }
     public void setShippingAddress(String shippingAddress) { this.shippingAddress = shippingAddress; }
     public void setOrderStatus(String orderStatus) { this.orderStatus = orderStatus; }
+
+    public static boolean isValidStatus(String status) {
+        return PENDING.equals(status) || SHIPPED.equals(status) || CANCELED.equals(status);
+    }
 }

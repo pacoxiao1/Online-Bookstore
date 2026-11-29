@@ -38,7 +38,7 @@ CREATE TABLE Orders (
     OrderDate DATETIME,
     TotalCost DECIMAL(10,2),
     ShippingAddress VARCHAR(200),
-    OrderStatus VARCHAR(20),
+    OrderStatus VARCHAR(20) CHECK (OrderStatus IN ('Pending', 'Shipped', 'Canceled')),
     FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 

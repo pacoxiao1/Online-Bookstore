@@ -5,6 +5,8 @@ public class OrderItems {
     int BookID;
     int Quantity;
 
+    public OrderItems() {}
+
     public OrderItems(int OrderID, int BookID, int Quantity) {
         this.OrderID = OrderID;
         this.BookID = BookID;

@@ -12,8 +12,13 @@ public class Database {
     private static final String DB_FILE = "bookstore.db";
     private static final String URL = "jdbc:sqlite:" + DB_FILE;
 
-    private static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL);
+    public static Connection getConnection() throws SQLException {
+        Connection conn = DriverManager.getConnection(URL);
+
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute("PRAGMA foreign_keys = ON");
+        }
+        return conn;
     }
     public static void init() throws Exception {
         if (new File(DB_FILE).exists()) return; // already set up

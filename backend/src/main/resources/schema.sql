@@ -15,7 +15,7 @@ CREATE TABLE Users (
     UserID INTEGER PRIMARY KEY AUTOINCREMENT,
     FirstName VARCHAR(50),
     LastName VARCHAR(50),
-    Email VARCHAR(100),
+    Email VARCHAR(100) UNIQUE NOT NULL,
     Password VARCHAR(100),
     IsStaff BOOLEAN DEFAULT FALSE
 );
@@ -34,21 +34,21 @@ CREATE TABLE Books (
 
 CREATE TABLE Orders (
     OrderID INTEGER PRIMARY KEY AUTOINCREMENT,
-    CustomerID INTEGER,
-    OrderDate DATE,
+    UserID INTEGER,
+    OrderDate DATETIME,
     TotalCost DECIMAL(10,2),
     ShippingAddress VARCHAR(200),
     OrderStatus VARCHAR(20),
-    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 
 CREATE TABLE Reviews (
     ReviewID INTEGER PRIMARY KEY AUTOINCREMENT,
-    CustomerID INTEGER,
+    UserID INTEGER,
     BookID INTEGER,
     Rating INTEGER,
     ReviewMessage TEXT,
-    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+    FOREIGN KEY (UserID) REFERENCES Users(UserID),
     FOREIGN KEY (BookID) REFERENCES Books(BookID)
 );
 

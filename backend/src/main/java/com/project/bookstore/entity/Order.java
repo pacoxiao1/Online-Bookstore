@@ -2,6 +2,8 @@ package com.project.bookstore.entity;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 public class Order {
     // Allowed OrderStatus values; schema.sql enforces the same list with a CHECK constraint
     public static final String PENDING = "Pending";
@@ -17,6 +19,8 @@ public class Order {
 
     public Order() {}
 
+    // Jackson must build request JSON with the no-arg constructor + setters, not this one
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public Order(int orderID, int userID, LocalDateTime orderDate, double totalCost, String shippingAddress, String orderStatus) {
         this.orderID = orderID;
         this.userID = userID;

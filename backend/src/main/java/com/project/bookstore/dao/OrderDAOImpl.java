@@ -31,6 +31,10 @@ public class OrderDAOImpl implements OrderDAO {
     
     // No negative decrement possible
     private static final String DECREMENT_STOCK = "UPDATE Books SET Quantity = Quantity - ? WHERE BookID = ? AND Quantity >= ?";
+    private static final String INCREMENT_STOCK = "UPDATE Books SET Quantity = Quantity + ? WHERE BookID = ?";
+    // Only a Pending order can be canceled, so canceling twice can't restock twice
+    private static final String CANCEL_ORDER = "UPDATE Orders SET OrderStatus = '" + Order.CANCELED
+            + "' WHERE OrderID = ? AND OrderStatus = '" + Order.PENDING + "'";
 
     @Override
     public int placeOrder(Order order, List<OrderItems> items) throws SQLException {
@@ -160,6 +164,33 @@ public class OrderDAOImpl implements OrderDAO {
         }
     }
 
+    @Override
+    public boolean cancelOrder(int orderID) throws SQLException {
+        List<OrderItems> items = getOrderItems(orderID);
+        try (Connection conn = Database.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement cancel = conn.prepareStatement(CANCEL_ORDER);
+                 PreparedStatement restock = conn.prepareStatement(INCREMENT_STOCK)) {
+                cancel.setInt(1, orderID);
+                if (cancel.executeUpdate() == 0) {
+                    conn.rollback();
+                    return false;
+                }
+                for (OrderItems item : items) {
+                    restock.setInt(1, item.getQuantity());
+                    restock.setInt(2, item.getBookID());
+                    restock.addBatch();
+                }
+                restock.executeBatch();
+                conn.commit();
+                return true;
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        }
+    }
+
     // Deletes the order's items first so the OrderItems foreign key isn't violated.
     @Override
     public boolean deleteOrder(int orderID) throws SQLException {
@@ -203,7 +234,7 @@ public class OrderDAOImpl implements OrderDAO {
             ps.setInt(1, bookID);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
-                    throw new SQLException("Book " + bookID + " does not exist");
+                    throw new IllegalArgumentException("Book " + bookID + " does not exist");
                 }
                 return rs.getDouble("Price");
             }
@@ -216,7 +247,7 @@ public class OrderDAOImpl implements OrderDAO {
             ps.setInt(2, bookID);
             ps.setInt(3, quantity);
             if (ps.executeUpdate() == 0) {
-                throw new SQLException("Not enough stock for book " + bookID);
+                throw new IllegalStateException("Not enough stock for book " + bookID);
             }
         }
     }

@@ -7,6 +7,8 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Database {
     private static final String DB_FILE = "bookstore.db";
@@ -20,21 +22,61 @@ public class Database {
         }
         return conn;
     }
+
+    // Creates the tables from schema.sql, then loads sample rows from data.sql 
     public static void init() throws Exception {
         if (new File(DB_FILE).exists()) return; // already set up
 
+        try (Connection conn = getConnection()) {
+            conn.setAutoCommit(false);
+            runScript(conn, "/schema.sql");
+            runScript(conn, "/data.sql");
+            conn.commit();
+        } catch (Exception e) {
+            // remove half-built database, so init() doesn't skip on accident
+            new File(DB_FILE).delete();
+            throw e;
+        }
+    }
+
+    private static void runScript(Connection conn, String resource) throws Exception {
         String sql;
-        try (InputStream in = Database.class.getResourceAsStream("/schema.sql")) {
+        try (InputStream in = Database.class.getResourceAsStream(resource)) {
+            if (in == null) return;
             sql = new String(in.readAllBytes(), StandardCharsets.UTF_8);
         }
 
-        try (Connection conn = getConnection();
-            Statement stmt = conn.createStatement()) {
-            for (String statement : sql.split(";")) {
-                if (!statement.trim().isEmpty()) {
-                    stmt.execute(statement);
-                }
+        try (Statement stmt = conn.createStatement()) {
+            for (String statement : splitStatements(sql)) {
+                stmt.execute(statement);
             }
+        }
+    }
+
+    // Splits on semicolons that are outside single-quoted strings
+    private static List<String> splitStatements(String sql) {
+        List<String> statements = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inQuotes = false;
+        for (char c : sql.toCharArray()) {
+            if (c == '\'') {
+                inQuotes = !inQuotes;
+            }
+            if (c == ';' && !inQuotes) {
+                addIfNotBlank(statements, current);
+                current.setLength(0);
+            } else {
+                current.append(c);
+            }
+        }
+        addIfNotBlank(statements, current);
+        return statements;
+    }
+
+    private static void addIfNotBlank(List<String> statements, StringBuilder sb) {
+        String s = sb.toString().trim();
+        if (!s.isEmpty()) {
+            statements.add(s);
         }
     }
 }

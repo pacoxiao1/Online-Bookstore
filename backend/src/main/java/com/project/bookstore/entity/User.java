@@ -1,15 +1,22 @@
 package com.project.bookstore.entity;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class User {
     private int userID;
     private String firstName;
     private String lastName;
     private String email;
+    // block password from included in responses
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private boolean isStaff;
 
     public User() {}
 
+    // Jackson must build request JSON with the no-arg constructor + setters, not this one
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public User(int userID, String firstName, String lastName, String email, String password, boolean isStaff) {
         this.userID = userID;
         this.firstName = firstName;

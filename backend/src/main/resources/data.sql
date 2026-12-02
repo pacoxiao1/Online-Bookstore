@@ -1,4 +1,4 @@
--- 20 test Users
+-- Users. customer@test.com and staff@test.com both use the password "password".
 insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values (1, 'Richmound', 'Gregorio', 'rgregorio0@wordpress.com', 'eD0\_/''?', false);
 insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values (2, 'Sonnie', 'Ritchings', 'sritchings1@blogs.com', 'hH8?A_I%v6Wy=Is', false);
 insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values (3, 'Claretta', 'Denzilow', 'cdenzilow2@odnoklassniki.ru', 'xE0\}y(3+?', false);
@@ -22,3 +22,83 @@ insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values
 insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values (21, 'Test', 'Customer', 'customer@test.com', 'password', false);
 insert into Users (UserID, FirstName, LastName, Email, Password, IsStaff) values (22, 'Test', 'Staff', 'staff@test.com', 'password', true);
 
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (1, 'Ace Books', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (2, 'Bloomsbury', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (3, 'Grand Central', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (4, 'Orbit', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (5, 'William Morrow', 'English');
+
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (1, 'Ursula', 'Le Guin', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (2, 'Octavia', 'Butler', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (3, 'Frank', 'Herbert', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (4, 'John', 'Tolkien', 'J.R.R. Tolkien');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (5, 'Patrick', 'Rothfuss', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (6, 'Madeline', 'Miller', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (7, 'Andy', 'Weir', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (8, 'Susanna', 'Clarke', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (9, 'Nora', 'Jemisin', 'N.K. Jemisin');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (10, 'Kazuo', 'Ishiguro', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (11, 'Neil', 'Gaiman', null);
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (12, 'Terry', 'Pratchett', null);
+
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (1, 'The Left Hand of Darkness', 14.99, 'Science Fiction', 12, '9780441478125', 'Available', 1);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (2, 'Kindred', 15.50, 'Fiction', 8, '9780807083697', 'Available', 2);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (3, 'The Dispossessed', 16.00, 'Science Fiction', 5, '9780061054884', 'Available', 1);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (4, 'Parable of the Sower', 13.99, 'Fiction', 10, '9781538732182', 'Available', 3);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (5, 'Dune', 18.99, 'Science Fiction', 20, '9780441172719', 'Available', 4);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (6, 'The Hobbit', 12.99, 'Fantasy', 15, '9780547928227', 'Available', 5);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (7, 'The Name of the Wind', 17.50, 'Fantasy', 0, '9780756404741', 'Out of Stock', 5);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (8, 'Circe', 16.25, 'Fantasy', 9, '9780316556347', 'Available', 2);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (9, 'Project Hail Mary', 19.99, 'Science Fiction', 11, '9780593135204', 'Available', 3);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (10, 'Piranesi', 14.00, 'Fiction', 7, '9781635575637', 'Available', 1);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (11, 'The Fifth Season', 15.75, 'Fantasy', 6, '9780316229296', 'Available', 4);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (12, 'Klara and the Sun', 13.50, 'Fiction', 4, '9780593318171', 'Available', 2);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (13, 'Good Omens', 14.50, 'Fantasy', 8, '9780060853983', 'Available', 5);
+
+insert into BookAuthors (BookID, AuthorID) values (1, 1);
+insert into BookAuthors (BookID, AuthorID) values (2, 2);
+insert into BookAuthors (BookID, AuthorID) values (3, 1);
+insert into BookAuthors (BookID, AuthorID) values (4, 2);
+insert into BookAuthors (BookID, AuthorID) values (5, 3);
+insert into BookAuthors (BookID, AuthorID) values (6, 4);
+insert into BookAuthors (BookID, AuthorID) values (7, 5);
+insert into BookAuthors (BookID, AuthorID) values (8, 6);
+insert into BookAuthors (BookID, AuthorID) values (9, 7);
+insert into BookAuthors (BookID, AuthorID) values (10, 8);
+insert into BookAuthors (BookID, AuthorID) values (11, 9);
+insert into BookAuthors (BookID, AuthorID) values (12, 10);
+insert into BookAuthors (BookID, AuthorID) values (13, 11);
+insert into BookAuthors (BookID, AuthorID) values (13, 12);
+
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (1, 21, '2026-11-20 14:05:00', 44.97, '12 Market Street, San Jose, CA 95112', 'Pending');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (2, 1, '2026-10-02 09:15:00', 14.99, '88 Oak Avenue, Oakland, CA 94607', 'Shipped');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (3, 2, '2026-10-18 16:40:00', 31.75, '410 Elm Street, Berkeley, CA 94704', 'Shipped');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (4, 4, '2026-11-01 11:20:00', 19.99, '9 Pine Court, Palo Alto, CA 94301', 'Canceled');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (5, 7, '2026-11-22 13:10:00', 27.98, '220 Cedar Lane, San Jose, CA 95126', 'Pending');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (6, 10, '2026-09-14 08:55:00', 27.50, '15 Birch Road, Santa Cruz, CA 95060', 'Shipped');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (7, 13, '2026-11-28 17:45:00', 31.75, '640 Willow Drive, Fremont, CA 94536', 'Pending');
+insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (8, 16, '2026-08-30 12:00:00', 29.00, '3 Maple Street, Sunnyvale, CA 94086', 'Canceled');
+
+insert into OrderItems (OrderID, BookID, Quantity) values (1, 5, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (1, 6, 2);
+insert into OrderItems (OrderID, BookID, Quantity) values (2, 1, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (3, 2, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (3, 8, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (4, 9, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (5, 4, 2);
+insert into OrderItems (OrderID, BookID, Quantity) values (6, 12, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (6, 10, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (7, 3, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (7, 11, 1);
+insert into OrderItems (OrderID, BookID, Quantity) values (8, 13, 2);
+
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (1, 1, 1, 5, 'Quiet and strange in the best way.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (2, 2, 2, 5, 'I could not put it down.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (3, 2, 8, 4, 'A sharp retelling.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (4, 10, 12, 4, 'Gentle and unsettling.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (5, 10, 10, 5, 'The house is the whole story.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (6, 4, 9, 3, 'Fun, even if the science is silly.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (7, 21, 6, 5, 'Still the coziest adventure.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (8, 7, 4, 5, 'Hits harder every time I reread it.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (9, 13, 5, 4, 'Huge, but the world is worth it.');
+insert into Reviews (ReviewID, UserID, BookID, Rating, ReviewMessage) values (10, 16, 13, 5, 'Funny all the way through.');

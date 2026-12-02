@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f6f1e7;
+    color: #1f1a14;
+}
+
+header {
+    padding: 1.5rem 2rem;
+    background: #2c2416;
+    color: #f6f1e7;
+}
+
+header h1 {
+    margin: 0;
+    font-weight: normal;
+}
+
+main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+#catalog h2 {
+    margin-top: 0;
+}
+
+#status {
+    color: #5c5346;
+}
+
+#book-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#book-list li {
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    background: #fffdf8;
+    border: 1px solid #e4d8c4;
+}

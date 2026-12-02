@@ -8,13 +8,19 @@
 </head>
 <body>
     <header>
-        <h1>Online Bookstore</h1>
+        <h1><a href="/">Online Bookstore</a></h1>
+        <p id="account"><a href="/login.html">Log in</a></p>
     </header>
     <main>
         <section id="catalog">
             <h2>Books</h2>
             <p id="status">Loading books…</p>
             <ul id="book-list"></ul>
+        </section>
+        <section id="orders" hidden>
+            <h2>Orders</h2>
+            <p id="order-status">Loading orders…</p>
+            <ul id="order-list"></ul>
         </section>
     </main>
     <script src="/app.js"></script>

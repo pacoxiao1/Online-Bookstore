@@ -1,5 +1,4 @@
 package com.project.bookstore.entity;
-
 public class Book{
     int BookID;
     float price;

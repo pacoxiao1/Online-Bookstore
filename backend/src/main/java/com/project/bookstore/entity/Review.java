@@ -6,6 +6,8 @@ public class Review {
     int Rating;
     String ReviewMessage;
 
+    public Review() {}
+
     public Review(int ReviewID, int UserID, int BookID, int Rating, String ReviewMessage) {
         this.ReviewID = ReviewID;
         this.UserID = UserID;
@@ -25,4 +27,4 @@ public class Review {
     public void setBookID(int BookID) { this.BookID = BookID; }
     public void setRating(int Rating) { this.Rating = Rating; }
     public void setReviewMessage(String ReviewMessage) { this.ReviewMessage = ReviewMessage; }
-}
+} 

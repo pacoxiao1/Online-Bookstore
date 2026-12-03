@@ -1,0 +1,50 @@
+package com.project.bookstore.controller;
+
+import java.sql.SQLException;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.project.bookstore.entity.Author;
+import com.project.bookstore.service.AuthorService;
+
+@RestController
+@RequestMapping("/api/authors")
+public class AuthorController {
+
+    private final AuthorService authorService;
+
+    public AuthorController(AuthorService authorService) {
+        this.authorService = authorService;
+    }
+
+    public record AuthorRequest(String firstName, String lastName, String penName) {}
+
+    @PostMapping
+    public Author createAuthor(@RequestBody AuthorRequest body) throws SQLException {
+        return authorService.createAuthor(body.firstName(), body.lastName(), body.penName());
+    }
+
+    @GetMapping("/{authorID}")
+    public Author getAuthor(@PathVariable int authorID) throws SQLException {
+        return authorService.getAuthor(authorID);
+    }
+
+    @PutMapping("/{authorID}")
+    public Author updateAuthor(@PathVariable int authorID, @RequestBody AuthorRequest body) throws SQLException {
+        Author author = new Author(authorID, body.firstName(), body.lastName(), body.penName());
+        authorService.updateAuthor(author);
+        return authorService.getAuthor(authorID);
+    }
+
+    @DeleteMapping("/{authorID}")
+    public void deleteAuthor(@PathVariable int authorID) throws SQLException {
+        authorService.deleteAuthor(authorID);
+    }
+}

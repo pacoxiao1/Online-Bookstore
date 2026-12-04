@@ -4,6 +4,8 @@ public class Publisher{
     String PublisherName;
     String PublisherLanguage;
 
+    public Publisher() {}
+    
     public Publisher(int PublisherID, String PublisherName, String PublisherLanguage){
         this.PublisherID = PublisherID;
         this.PublisherName = PublisherName;

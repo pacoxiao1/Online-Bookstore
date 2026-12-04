@@ -1,6 +1,7 @@
 package com.project.bookstore.controller;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,14 +26,19 @@ public class BookController {
         this.bookService = bookService;
     }
 
-    public record BookRequest(float price, int quantity, String isbn, String bookStatus, int publisherID) {}
+    public record BookRequest(String title, float price, String genre, int quantity, String isbn, String bookStatus, int publisherID) {}
 
     public record QuantityRequest(int change) {}
 
     @PostMapping
     public Book createBook(@RequestBody BookRequest body) throws SQLException {
         return bookService.createBook(
-            body.price(), body.quantity(), body.isbn(), body.bookStatus(), body.publisherID());
+            body.title(), body.price(), body.genre(), body.quantity(), body.isbn(), body.bookStatus(), body.publisherID());
+    }
+
+    @GetMapping
+    public List<Book> getAllBooks() throws SQLException {
+        return bookService.getAllBooks();
     }
 
     @GetMapping("/{bookID}")
@@ -43,7 +49,7 @@ public class BookController {
     @PutMapping("/{bookID}")
     public Book updateBook(@PathVariable int bookID, @RequestBody BookRequest body) throws SQLException {
         Book book = new Book(
-            bookID, body.price(), body.quantity(), body.isbn(), body.bookStatus(), body.publisherID());
+            bookID, body.title(), body.price(), body.genre(), body.quantity(), body.isbn(), body.bookStatus(), body.publisherID());
         bookService.updateBook(book);
         return bookService.getBook(bookID);
     }

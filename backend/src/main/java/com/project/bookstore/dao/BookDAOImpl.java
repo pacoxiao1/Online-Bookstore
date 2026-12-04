@@ -5,26 +5,31 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.project.bookstore.Database;
 import com.project.bookstore.entity.Book;
 
 public class BookDAOImpl implements BookDAO {
 
-    public static final String INSERT = "INSERT INTO Books (Price, Quantity, ISBN, BookStatus, PublisherID) VALUES (?, ?, ?, ?, ?)";
+    public static final String INSERT = "INSERT INTO Books (Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) VALUES (?, ?, ?, ?, ?, ?, ?)";
     public static final String SELECT_BY_ID = "SELECT * FROM Books WHERE BookID = ?";
-    public static final String UPDATE = "UPDATE Books SET Price = ?, Quantity = ?, ISBN = ?, BookStatus = ?, PublisherID = ? WHERE BookID = ?";
+    public static final String SELECT_ALL = "SELECT * FROM Books ORDER BY BookID";
+    public static final String UPDATE = "UPDATE Books SET Title = ?, Price = ?, Genre = ?, Quantity = ?, Isbn = ?, BookStatus = ?, PublisherID = ? WHERE BookID = ?";
     public static final String DELETE = "DELETE FROM Books WHERE BookID = ?";
 
     @Override
     public void addBook(Book book) throws SQLException {
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(INSERT, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setFloat(1, book.getPrice());
-            ps.setInt(2, book.getQuantity());
-            ps.setString(3, book.getISBN());
-            ps.setString(4, book.getBookStatus());
-            ps.setInt(5, book.getPublisherID());
+            ps.setString(1, book.getTitle());
+            ps.setFloat(2, book.getPrice());
+            ps.setString(3, book.getGenre());
+            ps.setInt(4, book.getQuantity());
+            ps.setString(5, book.getISBN());
+            ps.setString(6, book.getBookStatus());
+            ps.setInt(7, book.getPublisherID());
             ps.executeUpdate();
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -47,15 +52,30 @@ public class BookDAOImpl implements BookDAO {
     }
 
     @Override
+    public List<Book> getAllBooks() throws SQLException {
+        List<Book> books = new ArrayList<>();
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SELECT_ALL);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                books.add(mapRow(rs));
+            }
+        }
+        return books;
+    }
+
+    @Override
     public void updateBook(Book book) throws SQLException {
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(UPDATE)) {
-            ps.setFloat(1, book.getPrice());
-            ps.setInt(2, book.getQuantity());
-            ps.setString(3, book.getISBN());
-            ps.setString(4, book.getBookStatus());
-            ps.setInt(5, book.getPublisherID());
-            ps.setInt(6, book.getBookID());
+            ps.setString(1, book.getTitle());
+            ps.setFloat(2, book.getPrice());
+            ps.setString(3, book.getGenre());
+            ps.setInt(4, book.getQuantity());
+            ps.setString(5, book.getISBN());
+            ps.setString(6, book.getBookStatus());
+            ps.setInt(7, book.getPublisherID());
+            ps.setInt(8, book.getBookID());
             ps.executeUpdate();
         }
     }
@@ -72,9 +92,11 @@ public class BookDAOImpl implements BookDAO {
     private Book mapRow(ResultSet rs) throws SQLException {
         return new Book(
             rs.getInt("BookID"),
+            rs.getString("Title"),
             rs.getFloat("Price"),
+            rs.getString("Genre"),
             rs.getInt("Quantity"),
-            rs.getString("ISBN"),
+            rs.getString("Isbn"),
             rs.getString("BookStatus"),
             rs.getInt("PublisherID"));
     }

@@ -11,10 +11,10 @@ body {
 
 header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.5rem 2rem;
+    gap: 0.75rem 1.25rem;
+    padding: 1.25rem 2rem;
     background: #2c2416;
     color: #f6f1e7;
 }
@@ -30,6 +30,46 @@ header a {
     text-decoration: none;
 }
 
+#nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+#nav button,
+header button,
+.panel button,
+.switch button,
+.actions button,
+#detail-back,
+.book-title {
+    font: inherit;
+    cursor: pointer;
+}
+
+#nav button,
+header button,
+#detail-back {
+    color: #f6f1e7;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0.25rem 0.6rem;
+}
+
+#detail-back,
+.actions button,
+.stack-form button {
+    color: #1f1a14;
+    background: #fffdf8;
+    border: 1px solid #2c2416;
+    padding: 0.35rem 0.65rem;
+}
+
+#nav button[aria-current="page"] {
+    border-color: #f6f1e7;
+}
+
 #account {
     margin: 0;
     display: flex;
@@ -37,28 +77,26 @@ header a {
     gap: 0.75rem;
 }
 
-header button,
-.panel button,
-.switch button {
-    font: inherit;
-    cursor: pointer;
-}
-
 header button {
-    color: #f6f1e7;
-    background: transparent;
-    border: 1px solid #f6f1e7;
-    padding: 0.25rem 0.6rem;
+    border-color: #f6f1e7;
 }
 
 main {
-    max-width: 40rem;
+    max-width: 46rem;
     margin: 0 auto;
-    padding: 2rem 1.25rem;
+    padding: 2rem 1.25rem 3rem;
+}
+
+h2, h3 {
+    font-weight: normal;
 }
 
 #catalog h2,
-#orders h2 {
+#orders h2,
+#detail h2,
+#cart h2,
+#my-orders h2,
+#inventory h2 {
     margin-top: 0;
 }
 
@@ -68,36 +106,109 @@ main {
     font-size: 0.85rem;
 }
 
-#status {
+.notice {
     color: #5c5346;
 }
 
-#book-list,
-#order-list {
+.notice.error,
+.error {
+    color: #8a2b1b;
+}
+
+.cards {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-#book-list li,
-#order-list li {
+.cards li,
+.inventory-block {
     padding: 0.85rem 1rem;
     margin-bottom: 0.75rem;
     background: #fffdf8;
     border: 1px solid #e4d8c4;
 }
 
-#order-list p {
+.inventory-block {
+    margin-top: 1.5rem;
+}
+
+.cards p,
+.meta {
     margin: 0.2rem 0;
 }
 
-#order-list button {
+.meta,
+.lines {
+    color: #5c5346;
+}
+
+.lines {
+    margin: 0.45rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.book-title {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    text-decoration: underline;
+    font-size: 1.15rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.55rem 0 0;
+}
+
+.actions input,
+.actions select {
+    width: auto;
+}
+
+.search,
+.stack-form label {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.stack-form {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 22rem;
+    margin-bottom: 1rem;
+}
+
+.search input,
+.stack-form input,
+.stack-form select,
+.stack-form textarea,
+.actions input,
+.actions select {
     font: inherit;
-    margin: 0.55rem 0.5rem 0 0;
-    padding: 0.3rem 0.6rem;
-    border: 1px solid #2c2416;
-    background: #fffdf8;
-    cursor: pointer;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid #cbbfaa;
+    background: #fff;
+    color: inherit;
+}
+
+.stack-form label.check {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.stack-form button[type="submit"] {
+    background: #2c2416;
+    color: #f6f1e7;
+    border: 0;
+    padding: 0.5rem 0.75rem;
 }
 
 .panel {
@@ -150,8 +261,4 @@ main {
     background: none;
     color: #2c2416;
     text-decoration: underline;
-}
-
-.error {
-    color: #8a2b1b;
 }

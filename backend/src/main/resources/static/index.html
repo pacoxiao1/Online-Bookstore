@@ -9,18 +9,204 @@
 <body>
     <header>
         <h1><a href="/">Online Bookstore</a></h1>
+        <nav id="nav" aria-label="Sections"></nav>
         <p id="account"><a href="/login.html">Log in</a></p>
     </header>
     <main>
         <section id="catalog">
             <h2>Books</h2>
-            <p id="status">Loading books…</p>
-            <ul id="book-list"></ul>
+            <label class="search">
+                Search
+                <input id="search" type="search" placeholder="Title, genre, author, or publisher">
+            </label>
+            <p id="status" class="notice">Loading books…</p>
+            <ul id="book-list" class="cards"></ul>
         </section>
+
+        <section id="detail" hidden>
+            <p><button type="button" id="detail-back">Back to books</button></p>
+            <h2 id="detail-title"></h2>
+            <div id="detail-body"></div>
+            <p id="detail-status" class="notice"></p>
+            <h3>Reviews</h3>
+            <p id="review-status" class="notice"></p>
+            <ul id="review-list" class="cards"></ul>
+            <form id="review-form" class="stack-form" hidden>
+                <label>
+                    Rating
+                    <select name="rating" required>
+                        <option value="5">5</option>
+                        <option value="4">4</option>
+                        <option value="3">3</option>
+                        <option value="2">2</option>
+                        <option value="1">1</option>
+                    </select>
+                </label>
+                <label>
+                    Review
+                    <textarea name="reviewMessage" required></textarea>
+                </label>
+                <button type="submit">Publish review</button>
+            </form>
+            <p id="review-login" hidden><a href="/login.html">Log in</a> to write a review.</p>
+        </section>
+
+        <section id="cart" hidden>
+            <h2>Cart</h2>
+            <p id="cart-status" class="notice"></p>
+            <ul id="cart-list" class="cards"></ul>
+            <form id="checkout-form" class="stack-form" hidden>
+                <label>
+                    Shipping address
+                    <textarea name="shippingAddress" required></textarea>
+                </label>
+                <button type="submit">Place order</button>
+            </form>
+            <p id="checkout-login" hidden><a href="/login.html">Log in</a> to check out.</p>
+        </section>
+
+        <section id="my-orders" hidden>
+            <h2>My orders</h2>
+            <p id="my-order-status" class="notice">Loading orders…</p>
+            <ul id="my-order-list" class="cards"></ul>
+        </section>
+
         <section id="orders" hidden>
-            <h2>Orders</h2>
-            <p id="order-status">Loading orders…</p>
-            <ul id="order-list"></ul>
+            <h2>All orders</h2>
+            <p id="order-status" class="notice">Loading orders…</p>
+            <ul id="order-list" class="cards"></ul>
+        </section>
+
+        <section id="inventory" hidden>
+            <h2>Inventory</h2>
+
+            <div class="inventory-block">
+                <h3>Books</h3>
+                <form id="book-form" class="stack-form">
+                    <label>
+                        Title
+                        <input name="title" required>
+                    </label>
+                    <label>
+                        Price
+                        <input name="price" type="number" min="0" step="0.01" required>
+                    </label>
+                    <label>
+                        Genre
+                        <input name="genre" required>
+                    </label>
+                    <label>
+                        Quantity
+                        <input name="quantity" type="number" min="0" step="1" required>
+                    </label>
+                    <label>
+                        ISBN
+                        <input name="isbn" required>
+                    </label>
+                    <label>
+                        Status
+                        <select name="bookStatus" required>
+                            <option>Available</option>
+                            <option>Out of Stock</option>
+                            <option>Pre-ordered</option>
+                        </select>
+                    </label>
+                    <label>
+                        Publisher
+                        <select name="publisherID" id="book-publisher" required></select>
+                    </label>
+                    <p class="actions">
+                        <button type="submit" id="book-submit">Add book</button>
+                        <button type="button" id="book-cancel" hidden>Cancel</button>
+                    </p>
+                </form>
+                <div id="book-links" hidden>
+                    <h3>Authors for this book</h3>
+                    <ul id="link-list" class="cards"></ul>
+                    <p class="actions">
+                        <select id="link-author"></select>
+                        <button type="button" id="link-author-button">Link author</button>
+                    </p>
+                </div>
+                <p id="book-form-status" class="notice"></p>
+                <ul id="inventory-books" class="cards"></ul>
+            </div>
+
+            <div class="inventory-block">
+                <h3>Authors</h3>
+                <form id="author-form" class="stack-form">
+                    <label>
+                        First name
+                        <input name="firstName" required>
+                    </label>
+                    <label>
+                        Last name
+                        <input name="lastName" required>
+                    </label>
+                    <label>
+                        Pen name
+                        <input name="penName" required>
+                    </label>
+                    <p class="actions">
+                        <button type="submit" id="author-submit">Add author</button>
+                        <button type="button" id="author-cancel" hidden>Cancel</button>
+                    </p>
+                </form>
+                <p id="author-form-status" class="notice"></p>
+                <ul id="inventory-authors" class="cards"></ul>
+            </div>
+
+            <div class="inventory-block">
+                <h3>Publishers</h3>
+                <form id="publisher-form" class="stack-form">
+                    <label>
+                        Name
+                        <input name="publisherName" required>
+                    </label>
+                    <label>
+                        Language
+                        <input name="publisherLanguage" required>
+                    </label>
+                    <p class="actions">
+                        <button type="submit" id="publisher-submit">Add publisher</button>
+                        <button type="button" id="publisher-cancel" hidden>Cancel</button>
+                    </p>
+                </form>
+                <p id="publisher-form-status" class="notice"></p>
+                <ul id="inventory-publishers" class="cards"></ul>
+            </div>
+
+            <div class="inventory-block">
+                <h3>Customers</h3>
+                <form id="customer-form" class="stack-form" hidden>
+                    <label>
+                        First name
+                        <input name="firstName" required>
+                    </label>
+                    <label>
+                        Last name
+                        <input name="lastName" required>
+                    </label>
+                    <label>
+                        Email
+                        <input name="email" type="email" required>
+                    </label>
+                    <label>
+                        New password
+                        <input name="password" type="password" autocomplete="new-password">
+                    </label>
+                    <label class="check">
+                        <input name="staff" type="checkbox">
+                        Staff account
+                    </label>
+                    <p class="actions">
+                        <button type="submit">Save customer</button>
+                        <button type="button" id="customer-cancel">Cancel</button>
+                    </p>
+                </form>
+                <p id="customer-form-status" class="notice"></p>
+                <ul id="inventory-customers" class="cards"></ul>
+            </div>
         </section>
     </main>
     <script src="/app.js"></script>

@@ -258,7 +258,7 @@ public class OrderDAOImpl implements OrderDAO {
         return new Order(
                 rs.getInt("OrderID"),
                 rs.getInt("UserID"),
-                date == null ? null : LocalDateTime.parse(date),
+                date == null ? null : LocalDateTime.parse(date.replace(' ', 'T')),
                 rs.getDouble("TotalCost"),
                 rs.getString("ShippingAddress"),
                 rs.getString("OrderStatus"));

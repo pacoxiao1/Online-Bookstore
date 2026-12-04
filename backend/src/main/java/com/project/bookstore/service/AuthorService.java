@@ -26,7 +26,7 @@ public class AuthorService {
 
     public Author createAuthor(String firstName, String lastName, String penName) throws SQLException {
         validateName(firstName, lastName);
-        Author author = new Author(0, firstName.trim(), lastName.trim(), penName);
+        Author author = new Author(0, firstName.trim(), lastName.trim(), requirePenName(penName));
         authorDAO.addAuthor(author); // sets the generated AuthorID on the object
         return author;
     }
@@ -51,6 +51,7 @@ public class AuthorService {
         getAuthor(author.getAuthorID()); // makes sure the author exists first
         author.setFirstName(author.getFirstName().trim());
         author.setLastName(author.getLastName().trim());
+        author.setPenName(requirePenName(author.getPenName()));
         authorDAO.updateAuthor(author);
     }
 
@@ -73,5 +74,12 @@ public class AuthorService {
         if (lastName == null || lastName.isBlank()) {
             throw new IllegalArgumentException("Last name is required");
         }
+    }
+
+    private String requirePenName(String penName) {
+        if (penName == null || penName.isBlank()) {
+            throw new IllegalArgumentException("Pen name is required");
+        }
+        return penName.trim();
     }
 }

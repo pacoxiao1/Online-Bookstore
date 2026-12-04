@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.project.bookstore.entity.Author;
 import com.project.bookstore.entity.Book;
+import com.project.bookstore.service.BookAuthorsService;
 import com.project.bookstore.service.BookService;
 
 @RestController
@@ -21,14 +23,18 @@ import com.project.bookstore.service.BookService;
 public class BookController {
 
     private final BookService bookService;
+    private final BookAuthorsService bookAuthorsService;
 
-    public BookController(BookService bookService) {
+    public BookController(BookService bookService, BookAuthorsService bookAuthorsService) {
         this.bookService = bookService;
+        this.bookAuthorsService = bookAuthorsService;
     }
 
     public record BookRequest(String title, float price, String genre, int quantity, String isbn, String bookStatus, int publisherID) {}
 
     public record QuantityRequest(int change) {}
+
+    public record AuthorLinkRequest(int authorID) {}
 
     @PostMapping
     public Book createBook(@RequestBody BookRequest body) throws SQLException {
@@ -63,5 +69,21 @@ public class BookController {
     @DeleteMapping("/{bookID}")
     public void deleteBook(@PathVariable int bookID) throws SQLException {
         bookService.deleteBook(bookID);
+    }
+
+    @GetMapping("/{bookID}/authors")
+    public List<Author> getAuthors(@PathVariable int bookID) throws SQLException {
+        return bookAuthorsService.getAuthorsForBook(bookID);
+    }
+
+    @PostMapping("/{bookID}/authors")
+    public List<Author> addAuthor(@PathVariable int bookID, @RequestBody AuthorLinkRequest body) throws SQLException {
+        bookAuthorsService.addAuthor(bookID, body.authorID());
+        return bookAuthorsService.getAuthorsForBook(bookID);
+    }
+
+    @DeleteMapping("/{bookID}/authors/{authorID}")
+    public void removeAuthor(@PathVariable int bookID, @PathVariable int authorID) throws SQLException {
+        bookAuthorsService.removeAuthor(bookID, authorID);
     }
 }

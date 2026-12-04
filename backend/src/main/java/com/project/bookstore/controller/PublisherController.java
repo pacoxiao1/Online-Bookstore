@@ -1,6 +1,7 @@
 package com.project.bookstore.controller;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,6 +30,11 @@ public class PublisherController {
     @PostMapping
     public Publisher createPublisher(@RequestBody PublisherRequest body) throws SQLException {
         return publisherService.createPublisher(body.publisherName(), body.publisherLanguage());
+    }
+
+    @GetMapping
+    public List<Publisher> getAllPublishers() throws SQLException {
+        return publisherService.getAllPublishers();
     }
 
     @GetMapping("/{publisherID}")

@@ -1,15 +1,21 @@
 package com.project.bookstore.service;
 
 import java.sql.SQLException;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.project.bookstore.dao.PublisherDAO;
 import com.project.bookstore.dao.PublisherDAOImpl;
 import com.project.bookstore.entity.Publisher;
 
+@Service
 public class PublisherService {
 
     private final PublisherDAO publisherDAO;
 
+    @Autowired
     public PublisherService() {
         this(new PublisherDAOImpl());
     }
@@ -26,11 +32,15 @@ public class PublisherService {
     }
 
     public Publisher getPublisher(int publisherID) throws SQLException {
-        Publisher publisher = publisherDAO.getPublisherByID(publisherID);
+        Publisher publisher = publisherDAO.getPublisher(publisherID);
         if (publisher == null) {
             throw new IllegalArgumentException("No publisher found with ID " + publisherID);
         }
         return publisher;
+    }
+
+    public List<Publisher> getAllPublishers() throws SQLException {
+        return publisherDAO.getAllPublishers();
     }
 
     public void updatePublisher(Publisher publisher) throws SQLException {
@@ -39,12 +49,21 @@ public class PublisherService {
         }
         validatePublisher(publisher.getPublisherName(), publisher.getPublisherLanguage());
         getPublisher(publisher.getPublisherID()); // makes sure the publisher exists first
+        publisher.setPublisherName(publisher.getPublisherName().trim());
+        publisher.setPublisherLanguage(publisher.getPublisherLanguage().trim());
         publisherDAO.updatePublisher(publisher);
     }
 
     public void deletePublisher(int publisherID) throws SQLException {
         getPublisher(publisherID); // makes sure the publisher exists first
-        publisherDAO.deletePublisher(publisherID);
+        try {
+            publisherDAO.deletePublisher(publisherID);
+        } catch (SQLException e) {
+            if (e.getMessage() != null && e.getMessage().contains("FOREIGN KEY")) {
+                throw new IllegalArgumentException("This publisher has books and can't be deleted");
+            }
+            throw e;
+        }
     }
 
     private void validatePublisher(String publisherName, String publisherLanguage) {

@@ -37,6 +37,16 @@ insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (12,
 insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (13, 'Titan Books', 'English');
 insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (14, 'Penguin', 'English');
 insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (15, 'Vintage', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (16, 'Broadway Books', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (17, 'Berkley', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (18, 'Anchor', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (19, 'Scribner', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (20, 'Random House', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (21, 'Scholastic', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (22, 'Bantam', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (23, 'Avery', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (24, 'Pantheon', 'English');
+insert into Publishers (PublisherID, PublisherName, PublishLanguage) values (25, 'Simon & Schuster', 'English');
 
 insert into Authors (AuthorID, FirstName, LastName, PenName) values (1, 'Ursula', 'Le Guin', 'Ursula K. Le Guin');
 insert into Authors (AuthorID, FirstName, LastName, PenName) values (2, 'Octavia', 'Butler', 'Octavia E. Butler');
@@ -53,6 +63,16 @@ insert into Authors (AuthorID, FirstName, LastName, PenName) values (12, 'Terry'
 insert into Authors (AuthorID, FirstName, LastName, PenName) values (13, 'Becky', 'Chambers', 'Becky Chambers');
 insert into Authors (AuthorID, FirstName, LastName, PenName) values (14, 'Ted', 'Chiang', 'Ted Chiang');
 insert into Authors (AuthorID, FirstName, LastName, PenName) values (15, 'Martha', 'Wells', 'Martha Wells');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (16, 'Gillian', 'Flynn', 'Gillian Flynn');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (17, 'Emily', 'Henry', 'Emily Henry');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (18, 'Stephen', 'King', 'Stephen King');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (19, 'Anthony', 'Doerr', 'Anthony Doerr');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (20, 'Tara', 'Westover', 'Tara Westover');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (21, 'Suzanne', 'Collins', 'Suzanne Collins');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (22, 'Stephen', 'Hawking', 'Stephen Hawking');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (23, 'James', 'Clear', 'James Clear');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (24, 'Art', 'Spiegelman', 'Art Spiegelman');
+insert into Authors (AuthorID, FirstName, LastName, PenName) values (25, 'Samin', 'Nosrat', 'Samin Nosrat');
 
 insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (1, 'The Left Hand of Darkness', 14.99, 'Science Fiction', 12, '9780441478125', 'Available', 1);
 insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (2, 'Kindred', 15.50, 'Fiction', 8, '9780807083697', 'Available', 2);
@@ -69,6 +89,16 @@ insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, Publ
 insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (13, 'Good Omens', 14.50, 'Fantasy', 8, '9780060853983', 'Available', 5);
 insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (14, 'The Long Way to a Small, Angry Planet', 16.99, 'Science Fiction', 9, '9780062444134', 'Available', 6);
 insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (15, 'Stories of Your Life and Others', 15.00, 'Science Fiction', 6, '9781101972120', 'Pre-ordered', 14);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (16, 'Gone Girl', 15.99, 'Mystery/Thriller', 14, '9780307588371', 'Available', 16);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (17, 'Beach Read', 16.00, 'Romance', 12, '9781984806734', 'Available', 17);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (18, 'The Shining', 17.99, 'Horror', 0, '9780307743657', 'Out of Stock', 18);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (19, 'All the Light We Cannot See', 18.00, 'Historical Fiction', 9, '9781501173219', 'Available', 19);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (20, 'Educated', 17.00, 'Memoir', 11, '9780399590504', 'Available', 20);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (21, 'The Hunger Games', 10.99, 'Young Adult', 18, '9780439023528', 'Available', 21);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (22, 'A Brief History of Time', 18.00, 'Science', 8, '9780553380163', 'Available', 22);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (23, 'Atomic Habits', 16.99, 'Self-Help', 22, '9780735211292', 'Available', 23);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (24, 'The Complete Maus', 24.95, 'Graphic Novel/History', 6, '9780679406419', 'Available', 24);
+insert into Books (BookID, Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) values (25, 'Salt, Fat, Acid, Heat', 22.50, 'Cooking', 5, '9781476753836', 'Pre-ordered', 25);
 
 insert into BookAuthors (BookID, AuthorID) values (1, 1);
 insert into BookAuthors (BookID, AuthorID) values (2, 2);
@@ -86,6 +116,16 @@ insert into BookAuthors (BookID, AuthorID) values (13, 11);
 insert into BookAuthors (BookID, AuthorID) values (13, 12);
 insert into BookAuthors (BookID, AuthorID) values (14, 13);
 insert into BookAuthors (BookID, AuthorID) values (15, 14);
+insert into BookAuthors (BookID, AuthorID) values (16, 16);
+insert into BookAuthors (BookID, AuthorID) values (17, 17);
+insert into BookAuthors (BookID, AuthorID) values (18, 18);
+insert into BookAuthors (BookID, AuthorID) values (19, 19);
+insert into BookAuthors (BookID, AuthorID) values (20, 20);
+insert into BookAuthors (BookID, AuthorID) values (21, 21);
+insert into BookAuthors (BookID, AuthorID) values (22, 22);
+insert into BookAuthors (BookID, AuthorID) values (23, 23);
+insert into BookAuthors (BookID, AuthorID) values (24, 24);
+insert into BookAuthors (BookID, AuthorID) values (25, 25);
 
 insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (1, 21, '2026-11-20 14:05:00', 44.97, '12 Market Street, San Jose, CA 95112', 'Pending');
 insert into Orders (OrderID, UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) values (2, 1, '2026-10-02 09:15:00', 14.99, '88 Oak Avenue, Oakland, CA 94607', 'Shipped');

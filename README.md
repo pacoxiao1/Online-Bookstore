@@ -11,11 +11,11 @@ We designed an online bookstore system that can be used by both customers and st
 Software Requirements:
 - Java 25
 - Maven
-- SQLite Driver
+- SQLite JDBC Driver
 - Web Browser
 
 How to Run the Project: 
-1. Open a terminal and navigate/cd into the backend folder
+1. Open a terminal and navigate to the backend folder
 2. On Windows, run: mvnw.cmd spring-boot:run
 3. On Mac/Linux, run: ./mvnw spring-boot:run 
 4. On a web browser, open: http://localhost:8080
@@ -25,4 +25,9 @@ No manual database setup is needed, as bookstore.db is created automatically on 
 
 Sample Login Accounts:
 - Customer Account:
-- Staff Account: 
+  Email: customer@test.com
+  Password: password
+   
+- Staff Account:
+  Email: staff@test.com
+  Password: password

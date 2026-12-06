@@ -1,69 +1,69 @@
 CREATE TABLE Publishers (
     PublisherID INTEGER PRIMARY KEY AUTOINCREMENT,
-    PublisherName VARCHAR(50),
-    PublishLanguage VARCHAR(20)
+    PublisherName VARCHAR(50) NOT NULL,
+    PublishLanguage VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE Authors (
     AuthorID INTEGER PRIMARY KEY AUTOINCREMENT,
-    FirstName VARCHAR(50),
-    LastName VARCHAR(50),
-    PenName VARCHAR(100)
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    PenName VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Users (
     UserID INTEGER PRIMARY KEY AUTOINCREMENT,
-    FirstName VARCHAR(50),
-    LastName VARCHAR(50),
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
     Email VARCHAR(100) UNIQUE NOT NULL,
-    Password VARCHAR(100),
+    Password VARCHAR(100) NOT NULL,
     IsStaff BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE Books (
     BookID INTEGER PRIMARY KEY AUTOINCREMENT,
-    Title VARCHAR(100),
-    Price DECIMAL(5,2),
-    Genre VARCHAR(50),
-    Quantity INTEGER,
-    Isbn VARCHAR(13),
-    BookStatus VARCHAR(20),
-    PublisherID INTEGER,
+    Title VARCHAR(100) NOT NULL,
+    Price DECIMAL(5,2) NOT NULL,
+    Genre VARCHAR(50) NOT NULL,
+    Quantity INTEGER NOT NULL,
+    Isbn VARCHAR(13) NOT NULL,
+    BookStatus VARCHAR(20) NOT NULL,
+    PublisherID INTEGER NOT NULL,
     FOREIGN KEY (PublisherID) REFERENCES Publishers(PublisherID)
 );
 
 CREATE TABLE Orders (
     OrderID INTEGER PRIMARY KEY AUTOINCREMENT,
-    UserID INTEGER,
-    OrderDate DATETIME,
-    TotalCost DECIMAL(10,2),
-    ShippingAddress VARCHAR(200),
+    UserID INTEGER NOT NULL,
+    OrderDate DATETIME NOT NULL,
+    TotalCost DECIMAL(10,2) NOT NULL,
+    ShippingAddress VARCHAR(200) NOT NULL,
     OrderStatus VARCHAR(20) CHECK (OrderStatus IN ('Pending', 'Shipped', 'Canceled')),
     FOREIGN KEY (UserID) REFERENCES Users(UserID)
 );
 
 CREATE TABLE Reviews (
     ReviewID INTEGER PRIMARY KEY AUTOINCREMENT,
-    UserID INTEGER,
-    BookID INTEGER,
-    Rating INTEGER,
-    ReviewMessage TEXT,
+    UserID INTEGER NOT NULL,
+    BookID INTEGER NOT NULL,
+    Rating INTEGER NOT NULL,
+    ReviewMessage TEXT NOT NULL,
     FOREIGN KEY (UserID) REFERENCES Users(UserID),
     FOREIGN KEY (BookID) REFERENCES Books(BookID)
 );
 
 CREATE TABLE BookAuthors (
-    BookID INTEGER,
-    AuthorID INTEGER,
+    BookID INTEGER NOT NULL,
+    AuthorID INTEGER NOT NULL,
     PRIMARY KEY (BookID, AuthorID),
     FOREIGN KEY (BookID) REFERENCES Books(BookID),
     FOREIGN KEY (AuthorID) REFERENCES Authors(AuthorID)
 );
 
 CREATE TABLE OrderItems (
-    OrderID INTEGER,
-    BookID INTEGER,
-    Quantity INTEGER,
+    OrderID INTEGER NOT NULL,
+    BookID INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL,
     PRIMARY KEY (OrderID, BookID),
     FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
     FOREIGN KEY (BookID) REFERENCES Books(BookID)

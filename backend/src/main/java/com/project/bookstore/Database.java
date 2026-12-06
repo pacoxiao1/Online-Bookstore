@@ -11,11 +11,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Database {
-    private static final String DB_FILE = "bookstore.db";
-    private static final String URL = "jdbc:sqlite:" + DB_FILE;
+    // Tests set bookstore.db to a temporary file. The app keeps the default.
+    private static String dbFile() {
+        String file = System.getProperty("bookstore.db", "bookstore.db");
+        if (file == null || file.isBlank()) {
+            return "bookstore.db";
+        }
+        return file;
+    }
 
     public static Connection getConnection() throws SQLException {
-        Connection conn = DriverManager.getConnection(URL);
+        Connection conn = DriverManager.getConnection("jdbc:sqlite:" + dbFile());
 
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("PRAGMA foreign_keys = ON");
@@ -25,7 +31,7 @@ public class Database {
 
     // Creates the tables from schema.sql, then loads sample rows from data.sql 
     public static void init() throws Exception {
-        if (new File(DB_FILE).exists()) return; // already set up
+        if (new File(dbFile()).exists()) return; // already set up
 
         try (Connection conn = getConnection()) {
             conn.setAutoCommit(false);
@@ -34,7 +40,7 @@ public class Database {
             conn.commit();
         } catch (Exception e) {
             // remove half-built database, so init() doesn't skip on accident
-            new File(DB_FILE).delete();
+            new File(dbFile()).delete();
             throw e;
         }
     }

@@ -13,6 +13,7 @@ import com.project.bookstore.entity.Book;
 
 public class BookAuthorsDAOImpl implements BookAuthorsDAO {
 
+    // SQL for the BookAuthors link table; the last two join it to Authors or Books
     private static final String INSERT = "INSERT INTO BookAuthors (BookID, AuthorID) VALUES (?, ?)";
     private static final String DELETE = "DELETE FROM BookAuthors WHERE BookID = ? AND AuthorID = ?";
     private static final String EXISTS = "SELECT 1 FROM BookAuthors WHERE BookID = ? AND AuthorID = ?";
@@ -25,6 +26,7 @@ public class BookAuthorsDAOImpl implements BookAuthorsDAO {
                     + "JOIN BookAuthors ba ON b.BookID = ba.BookID "
                     + "WHERE ba.AuthorID = ? ORDER BY b.BookID";
 
+    // Links an author to a book
     @Override
     public void addBookAuthor(int bookID, int authorID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -35,6 +37,7 @@ public class BookAuthorsDAOImpl implements BookAuthorsDAO {
         }
     }
 
+    // Removes the link between a book and an author; returns false if there was no link
     @Override
     public boolean removeBookAuthor(int bookID, int authorID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -45,6 +48,7 @@ public class BookAuthorsDAOImpl implements BookAuthorsDAO {
         }
     }
 
+    // Checks whether the book and author are already linked
     @Override
     public boolean linkExists(int bookID, int authorID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -57,6 +61,7 @@ public class BookAuthorsDAOImpl implements BookAuthorsDAO {
         }
     }
 
+    // Returns all authors of a book
     @Override
     public List<Author> getAuthorsByBook(int bookID) throws SQLException {
         List<Author> authors = new ArrayList<>();
@@ -76,6 +81,7 @@ public class BookAuthorsDAOImpl implements BookAuthorsDAO {
         return authors;
     }
 
+    // Returns all books written by an author
     @Override
     public List<Book> getBooksByAuthor(int authorID) throws SQLException {
         List<Book> books = new ArrayList<>();

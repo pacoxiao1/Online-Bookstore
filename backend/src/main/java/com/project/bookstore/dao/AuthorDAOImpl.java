@@ -13,12 +13,14 @@ import com.project.bookstore.entity.Author;
 
 public class AuthorDAOImpl implements AuthorDAO{
 
+    // SQL for create, read, update and delete on the Authors table
     public static final String INSERT = "INSERT INTO Authors (FirstName, LastName, PenName) VALUES (?, ?, ?)";
     public static final String SELECT_BY_ID = "SELECT * FROM Authors WHERE AuthorID = ?";
     public static final String SELECT_ALL = "SELECT * FROM Authors ORDER BY AuthorID";
     public static final String UPDATE = "UPDATE Authors SET FirstName = ?, LastName = ?, PenName = ? WHERE AuthorID = ?";
     public static final String DELETE = "DELETE FROM Authors WHERE AuthorID = ?";
 
+    // Inserts a new author and stores the generated AuthorID back on the object
     @Override
     public void addAuthor(Author author) throws SQLException{
         try (Connection conn = Database.getConnection();
@@ -37,6 +39,7 @@ public class AuthorDAOImpl implements AuthorDAO{
 
     }
 
+    // Returns the author with the given ID, or null if none exists
     @Override
     public Author getAuthorByID(int AuthorID) throws SQLException{
         try (Connection conn = Database.getConnection();
@@ -48,6 +51,7 @@ public class AuthorDAOImpl implements AuthorDAO{
         }
     }
 
+    // Returns every author, ordered by ID
     @Override
     public List<Author> getAllAuthors() throws SQLException {
         List<Author> authors = new ArrayList<>();
@@ -61,6 +65,7 @@ public class AuthorDAOImpl implements AuthorDAO{
         return authors;
     }
 
+    // Deletes the author with the given ID
     @Override
     public void deleteAuthor(int authorID) throws SQLException{
         try (Connection conn = Database.getConnection();
@@ -70,6 +75,7 @@ public class AuthorDAOImpl implements AuthorDAO{
         }
     }
 
+    // Overwrites the author's names using its AuthorID
     @Override
     public void updateAuthor(Author author) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -81,7 +87,8 @@ public class AuthorDAOImpl implements AuthorDAO{
             ps.executeUpdate();
         }
     }
-    
+
+    // convert result set to entity
     private Author mapRow(ResultSet rs) throws SQLException {
         return new Author(
             rs.getInt("AuthorID"),

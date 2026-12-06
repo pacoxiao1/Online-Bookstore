@@ -13,7 +13,7 @@ import com.project.bookstore.entity.Publisher;
 
 public class PublisherDAOImpl implements PublisherDAO {
 
-    // SQL QUERY CONSTANTS
+    // SQL for create, read, update and delete on the Publishers table
     private static final String INSERT = "INSERT INTO Publishers (PublisherName, PublishLanguage) VALUES (?, ?)";
 
     private static final String SELECT_BY_ID = "SELECT * FROM Publishers WHERE PublisherID = ?";
@@ -24,6 +24,7 @@ public class PublisherDAOImpl implements PublisherDAO {
 
     private static final String DELETE = "DELETE FROM Publishers WHERE PublisherID = ?";
 
+    // Inserts a new publisher and returns its generated PublisherID
     @Override
     public int addPublisher(Publisher publisher) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -44,6 +45,7 @@ public class PublisherDAOImpl implements PublisherDAO {
         }
     }
 
+    // Returns the publisher with the given ID, or null if none exists
     @Override
     public Publisher getPublisher(int PublisherID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -57,6 +59,7 @@ public class PublisherDAOImpl implements PublisherDAO {
         }
     }
 
+    // Returns every publisher, ordered by ID
     @Override
     public List<Publisher> getAllPublishers() throws SQLException {
         List<Publisher> publishers = new ArrayList<>();
@@ -73,6 +76,7 @@ public class PublisherDAOImpl implements PublisherDAO {
         return publishers;
     }
 
+    // Updates the publisher's name and language; returns false if the ID doesn't exist
     @Override
     public boolean updatePublisher(Publisher publisher) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -86,6 +90,7 @@ public class PublisherDAOImpl implements PublisherDAO {
         }
     }
 
+    // Deletes the publisher; returns false if the ID doesn't exist
     @Override
     public boolean deletePublisher(int PublisherID) throws SQLException {
         try (Connection conn = Database.getConnection();

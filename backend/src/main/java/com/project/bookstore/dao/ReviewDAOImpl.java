@@ -13,7 +13,7 @@ import com.project.bookstore.entity.Review;
 
 public class ReviewDAOImpl implements ReviewDAO {
 
-    // SQL QUERY CONSTANTS
+    // SQL for create, read, update and delete on the Reviews table
     private static final String INSERT = "INSERT INTO Reviews (UserID, BookID, Rating, ReviewMessage) VALUES (?, ?, ?, ?)";
     private static final String SELECT_BY_ID = "SELECT * FROM Reviews WHERE ReviewID = ?";
     private static final String SELECT_BY_USER = "SELECT * FROM Reviews WHERE UserID = ?";
@@ -22,6 +22,7 @@ public class ReviewDAOImpl implements ReviewDAO {
     private static final String UPDATE = "UPDATE Reviews SET UserID = ?, BookID = ?, Rating = ?, ReviewMessage = ? WHERE ReviewID = ?";
     private static final String DELETE = "DELETE FROM Reviews WHERE ReviewID = ?";
 
+    // Inserts a new review and returns its generated ReviewID
     @Override
     public int addReview(Review review) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -44,6 +45,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         }
     }
 
+    // Returns the review with the given ID, or null if none exists
     @Override
     public Review getReviewByID(int reviewID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -57,6 +59,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         }
     }
 
+    // Returns all reviews written by a user
     @Override
     public List<Review> getReviewsByUser(int userID) throws SQLException {
         List<Review> reviews = new ArrayList<>();
@@ -76,6 +79,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         return reviews;
     }
 
+    // Returns all reviews for a book
     @Override
     public List<Review> getReviewsByBook(int bookID) throws SQLException {
         List<Review> reviews = new ArrayList<>();
@@ -95,6 +99,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         return reviews;
     }
 
+    // Returns every review, ordered by ID
     @Override
     public List<Review> getAllReviews() throws SQLException {
         List<Review> reviews = new ArrayList<>();
@@ -111,6 +116,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         return reviews;
     }
 
+    // Overwrites the review's columns; returns false if the ID doesn't exist
     @Override
     public boolean updateReview(Review review) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -126,6 +132,7 @@ public class ReviewDAOImpl implements ReviewDAO {
         }
     }
 
+    // Deletes the review; returns false if the ID doesn't exist
     @Override
     public boolean deleteReview(int reviewID) throws SQLException {
         try (Connection conn = Database.getConnection();

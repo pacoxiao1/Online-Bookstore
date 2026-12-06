@@ -13,7 +13,7 @@ import com.project.bookstore.entity.User;
 
 public class UserDAOImpl implements UserDAO {
 
-    // SQL QUERY CONSTANTS
+    // SQL for create, read, update and delete on the Users table
     private static final String INSERT = "INSERT INTO Users (FirstName, LastName, Email, Password, IsStaff) VALUES (?, ?, ?, ?, ?)";
     private static final String SELECT_BY_ID = "SELECT * FROM Users WHERE UserID = ?";
     private static final String SELECT_BY_EMAIL = "SELECT * FROM Users WHERE Email = ?";
@@ -21,6 +21,7 @@ public class UserDAOImpl implements UserDAO {
     private static final String UPDATE = "UPDATE Users SET FirstName = ?, LastName = ?, Email = ?, Password = ?, IsStaff = ? WHERE UserID = ?";
     private static final String DELETE = "DELETE FROM Users WHERE UserID = ?";
 
+    // Inserts a new user and returns the generated UserID
     @Override
     public int addUser(User user) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -41,6 +42,7 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
+    // Returns the user with the given ID, or null if none exists
     @Override
     public User getUserByID(int userID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -52,6 +54,7 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
+    // Looks up a user by email (used for login), or null if none exists
     @Override
     public User getUserByEmail(String email) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -63,6 +66,7 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
+    // Returns every user, ordered by ID
     @Override
     public List<User> getAllUsers() throws SQLException {
         List<User> users = new ArrayList<>();
@@ -76,6 +80,7 @@ public class UserDAOImpl implements UserDAO {
         return users;
     }
 
+    // Overwrites the user's columns; returns false if the ID doesn't exist
     @Override
     public boolean updateUser(User user) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -90,7 +95,7 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
-    // Fails with a foreign key error if the user still has orders or reviews.
+    // Deletes the user; fails with a foreign key error if the user still has orders or reviews
     @Override
     public boolean deleteUser(int userID) throws SQLException {
         try (Connection conn = Database.getConnection();

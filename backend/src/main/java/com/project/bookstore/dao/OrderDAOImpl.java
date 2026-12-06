@@ -16,7 +16,7 @@ import com.project.bookstore.entity.OrderItems;
 public class OrderDAOImpl implements OrderDAO {
 
 
-    // SQL QUERY CONSTANTS
+    // SQL for the Orders and OrderItems tables, plus the Books price/stock lookups an order needs
     private static final String INSERT_ORDER = "INSERT INTO Orders (UserID, OrderDate, TotalCost, ShippingAddress, OrderStatus) VALUES (?, ?, ?, ?, ?)";
     private static final String INSERT_ITEM = "INSERT INTO OrderItems (OrderID, BookID, Quantity) VALUES (?, ?, ?)";
     private static final String SELECT_BY_ID = "SELECT * FROM Orders WHERE OrderID = ?";
@@ -36,6 +36,8 @@ public class OrderDAOImpl implements OrderDAO {
     private static final String CANCEL_ORDER = "UPDATE Orders SET OrderStatus = '" + Order.CANCELED
             + "' WHERE OrderID = ? AND OrderStatus = '" + Order.PENDING + "'";
 
+    // Places an order in one transaction: takes the stock, inserts the order, then inserts its items.
+    // Either all of it is saved or none of it is.
     @Override
     public int placeOrder(Order order, List<OrderItems> items) throws SQLException {
         if (items == null || items.isEmpty()) {
@@ -52,6 +54,9 @@ public class OrderDAOImpl implements OrderDAO {
             // don't auto commit because we want a transaction
             conn.setAutoCommit(false);
             try {
+                // Price comes from the Books table, not the client, so the total can't be faked.
+                // Stock is taken now; if any book is short, the exception below rolls back
+                // the stock already taken for earlier items.
                 double total = 0;
                 for (OrderItems item : items) {
                     if (item.getQuantity() <= 0) {
@@ -62,6 +67,7 @@ public class OrderDAOImpl implements OrderDAO {
                 }
                 order.setTotalCost(total);
 
+                // The order row must exist first so its generated OrderID can be used by the items
                 int orderID = insertOrder(conn, order);
                 try (PreparedStatement ps = conn.prepareStatement(INSERT_ITEM)) {
                     for (OrderItems item : items) {
@@ -78,25 +84,26 @@ public class OrderDAOImpl implements OrderDAO {
                 conn.commit();
                 return orderID;
             } catch (SQLException | RuntimeException e) {
-                // rollback on error
+                // rollback on error so no stock is lost and no half-built order is left behind
                 conn.rollback();
                 throw e;
             }
         }
     }
 
+    // Returns the order with the given ID, or null if none exists
     @Override
     public Order getOrderByID(int orderID) throws SQLException {
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(SELECT_BY_ID)) {
             ps.setInt(1, orderID);
             try (ResultSet rs = ps.executeQuery()) {
-                // returns null if item doesn't exist
                 return rs.next() ? mapOrder(rs) : null;
             }
         }
     }
 
+    // Returns a user's orders, newest first
     @Override
     public List<Order> getOrdersByUser(int userID) throws SQLException {
         List<Order> orders = new ArrayList<>();
@@ -112,6 +119,7 @@ public class OrderDAOImpl implements OrderDAO {
         return orders;
     }
 
+    // Returns every order, newest first
     @Override
     public List<Order> getAllOrders() throws SQLException {
         List<Order> orders = new ArrayList<>();
@@ -125,6 +133,7 @@ public class OrderDAOImpl implements OrderDAO {
         return orders;
     }
 
+    // Returns the line items (book and quantity) of an order
     @Override
     public List<OrderItems> getOrderItems(int orderID) throws SQLException {
         List<OrderItems> items = new ArrayList<>();
@@ -140,6 +149,7 @@ public class OrderDAOImpl implements OrderDAO {
         return items;
     }
 
+    // Overwrites the order's columns; returns false if the ID doesn't exist
     @Override
     public boolean updateOrder(Order order) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -154,6 +164,7 @@ public class OrderDAOImpl implements OrderDAO {
         }
     }
 
+    // Changes only the order's status; returns false if the ID doesn't exist
     @Override
     public boolean updateOrderStatus(int orderID, String orderStatus) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -164,18 +175,25 @@ public class OrderDAOImpl implements OrderDAO {
         }
     }
 
+    // Cancels a Pending order and puts its books back in stock, in one transaction.
+    // Returns false if the order doesn't exist or isn't Pending.
     @Override
     public boolean cancelOrder(int orderID) throws SQLException {
+        // Read the items first so we know how much stock to return
         List<OrderItems> items = getOrderItems(orderID);
         try (Connection conn = Database.getConnection()) {
+            // The status change and the restock must succeed or fail together
             conn.setAutoCommit(false);
             try (PreparedStatement cancel = conn.prepareStatement(CANCEL_ORDER);
                  PreparedStatement restock = conn.prepareStatement(INCREMENT_STOCK)) {
+                // Change the status first; 0 rows means it wasn't Pending (or doesn't exist),
+                // so stop before restocking anything
                 cancel.setInt(1, orderID);
                 if (cancel.executeUpdate() == 0) {
                     conn.rollback();
                     return false;
                 }
+                // Give each book's quantity back to the Books table
                 for (OrderItems item : items) {
                     restock.setInt(1, item.getQuantity());
                     restock.setInt(2, item.getBookID());
@@ -185,32 +203,38 @@ public class OrderDAOImpl implements OrderDAO {
                 conn.commit();
                 return true;
             } catch (SQLException e) {
+                // undo the status change if restocking failed
                 conn.rollback();
                 throw e;
             }
         }
     }
 
-    // Deletes the order's items first so the OrderItems foreign key isn't violated.
+    // Deletes an order and its items in one transaction. Stock is not returned.
     @Override
     public boolean deleteOrder(int orderID) throws SQLException {
         try (Connection conn = Database.getConnection()) {
+            // Both deletes must succeed together so no orphaned items or itemless order is left
             conn.setAutoCommit(false);
             try (PreparedStatement deleteItems = conn.prepareStatement(DELETE_ITEMS);
                  PreparedStatement deleteOrder = conn.prepareStatement(DELETE_ORDER)) {
+                // Delete the items first, because OrderItems has a foreign key to Orders
                 deleteItems.setInt(1, orderID);
                 deleteItems.executeUpdate();
+                // Now the order row can be removed
                 deleteOrder.setInt(1, orderID);
                 boolean deleted = deleteOrder.executeUpdate() > 0;
                 conn.commit();
                 return deleted;
             } catch (SQLException e) {
+                // put the items back if the order delete failed
                 conn.rollback();
                 throw e;
             }
         }
     }
 
+    // Inserts the order row on the caller's connection and returns its generated OrderID
     private int insertOrder(Connection conn, Order order) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(INSERT_ORDER, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, order.getUserID());
@@ -229,6 +253,7 @@ public class OrderDAOImpl implements OrderDAO {
         }
     }
 
+    // Looks up a book's current price; fails if the book doesn't exist
     private double getBookPrice(Connection conn, int bookID) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(SELECT_BOOK_PRICE)) {
             ps.setInt(1, bookID);
@@ -241,6 +266,7 @@ public class OrderDAOImpl implements OrderDAO {
         }
     }
 
+    // Removes stock for a book; fails if there isn't enough
     private void decrementStock(Connection conn, int bookID, int quantity) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(DECREMENT_STOCK)) {
             ps.setInt(1, quantity);

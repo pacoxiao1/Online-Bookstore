@@ -13,12 +13,14 @@ import com.project.bookstore.entity.Book;
 
 public class BookDAOImpl implements BookDAO {
 
+    // SQL for create, read, update and delete on the Books table
     public static final String INSERT = "INSERT INTO Books (Title, Price, Genre, Quantity, Isbn, BookStatus, PublisherID) VALUES (?, ?, ?, ?, ?, ?, ?)";
     public static final String SELECT_BY_ID = "SELECT * FROM Books WHERE BookID = ?";
     public static final String SELECT_ALL = "SELECT * FROM Books ORDER BY BookID";
     public static final String UPDATE = "UPDATE Books SET Title = ?, Price = ?, Genre = ?, Quantity = ?, Isbn = ?, BookStatus = ?, PublisherID = ? WHERE BookID = ?";
     public static final String DELETE = "DELETE FROM Books WHERE BookID = ?";
 
+    // Inserts a new book and stores the generated BookID back on the object
     @Override
     public void addBook(Book book) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -40,6 +42,7 @@ public class BookDAOImpl implements BookDAO {
         }
     }
 
+    // Returns the book with the given ID, or null if none exists
     @Override
     public Book getBookByID(int bookID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -51,6 +54,7 @@ public class BookDAOImpl implements BookDAO {
         }
     }
 
+    // Returns every book, ordered by ID
     @Override
     public List<Book> getAllBooks() throws SQLException {
         List<Book> books = new ArrayList<>();
@@ -64,6 +68,7 @@ public class BookDAOImpl implements BookDAO {
         return books;
     }
 
+    // Overwrites all of the book's columns using its BookID
     @Override
     public void updateBook(Book book) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -80,6 +85,7 @@ public class BookDAOImpl implements BookDAO {
         }
     }
 
+    // Deletes the book with the given ID
     @Override
     public void deleteBook(int bookID) throws SQLException {
         try (Connection conn = Database.getConnection();
@@ -89,6 +95,7 @@ public class BookDAOImpl implements BookDAO {
         }
     }
 
+    // convert result set to entity
     private Book mapRow(ResultSet rs) throws SQLException {
         return new Book(
             rs.getInt("BookID"),

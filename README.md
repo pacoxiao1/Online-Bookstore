@@ -15,7 +15,7 @@ Software Requirements:
 - Web Browser
 
 How to Run the Project: 
-1. Open a terminal and navigate to the backend folder
+1. Open a terminal in the project folder and run: cd backend
 2. On Windows, run: mvnw.cmd spring-boot:run
 3. On Mac/Linux, run: ./mvnw spring-boot:run 
 4. On a web browser, open: http://localhost:8080

@@ -29,14 +29,14 @@ public class Database {
         return conn;
     }
 
-    // Creates the tables from schema.sql, then loads sample rows from data.sql 
+    // Creates the tables from create_schema.sql, then loads sample rows from initialize_data.sql 
     public static void init() throws Exception {
         if (new File(dbFile()).exists()) return; // already set up
 
         try (Connection conn = getConnection()) {
             conn.setAutoCommit(false);
-            runScript(conn, "/schema.sql");
-            runScript(conn, "/data.sql");
+            runScript(conn, "/create_schema.sql");
+            runScript(conn, "/initialize_data.sql");
             conn.commit();
         } catch (Exception e) {
             // remove half-built database, so init() doesn't skip on accident

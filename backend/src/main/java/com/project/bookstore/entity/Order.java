@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonCreator;
 
 public class Order {
-    // Allowed OrderStatus values; schema.sql enforces the same list with a CHECK constraint
+    // Allowed OrderStatus values; create_schema.sql enforces the same list with a CHECK constraint
     public static final String PENDING = "Pending";
     public static final String SHIPPED = "Shipped";
     public static final String CANCELED = "Canceled";
